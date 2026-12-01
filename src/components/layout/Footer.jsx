@@ -60,10 +60,10 @@ function Footer() {
               <FaPhoneAlt aria-hidden="true" />
               <span><strong>Llámanos</strong>+56 9 5531 3959</span>
             </a>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=efuentes%40ferreplast.cl"
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=efuentes%40ferreplastspa.cl"
               target="_blank" rel="noopener noreferrer" className="footer__dato">
               <FaEnvelope aria-hidden="true" />
-              <span><strong>Escríbenos</strong>efuentes@ferreplast.cl</span>
+              <span><strong>Escríbenos</strong>efuentes@ferreplastspa.cl</span>
             </a>
           </address>
         </section>

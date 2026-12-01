@@ -45,7 +45,7 @@ function Contacto() {
               <span className="contacto-icono"><img src={iconoCorreo} alt="" /></span>
               <div>
                 <h4>Correo</h4>
-                <p>efuentes@ferreplast.cl</p>
+                <p>efuentes@ferreplastspa.cl</p>
               </div>
             </div>
 
