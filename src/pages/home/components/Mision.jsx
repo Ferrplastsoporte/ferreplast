@@ -139,7 +139,9 @@ function Mision() {
                 className="mision__accion mision__accion--principal"
               >
                 Solicitar cotización
-                <span aria-hidden="true">→</span>
+                <span aria-hidden="true">
+                  <i className="mision__flecha" />
+                </span>
               </Link>
 
               <Link
@@ -198,7 +200,7 @@ function Mision() {
                   onClick={() => cambiarProyecto(-1)}
                   aria-label="Proyecto anterior"
                 >
-                  ←
+                  <i className="mision__flecha mision__flecha--izquierda" aria-hidden="true" />
                 </button>
 
                 <button
@@ -206,7 +208,7 @@ function Mision() {
                   onClick={() => cambiarProyecto(1)}
                   aria-label="Proyecto siguiente"
                 >
-                  →
+                  <i className="mision__flecha" aria-hidden="true" />
                 </button>
               </div>
 

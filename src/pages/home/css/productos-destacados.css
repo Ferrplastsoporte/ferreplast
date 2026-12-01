@@ -134,6 +134,21 @@
     background 0.2s ease;
 }
 
+.productos-destacados__flecha {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: url("../../../assets/iconos/vista_home/home_inicio/flecha_home_derecha.png") center / contain no-repeat;
+  mask: url("../../../assets/iconos/vista_home/home_inicio/flecha_home_derecha.png") center / contain no-repeat;
+}
+
+.tarjeta-producto-destacado__flecha .productos-destacados__flecha {
+  width: 20px;
+  height: 20px;
+}
+
 .productos-destacados__ver-todos span {
   display: grid;
   width: 32px;

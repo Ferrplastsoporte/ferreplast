@@ -163,7 +163,9 @@ function ProductosDestacados() {
           onClick={() => navigate("/catalogo")}
         >
           Ver catálogo
-          <span>→</span>
+          <span aria-hidden="true">
+            <i className="productos-destacados__flecha" />
+          </span>
         </button>
 
       </div>
@@ -421,8 +423,8 @@ function ProductosDestacados() {
 
                           </div>
 
-                          <span className="tarjeta-producto-destacado__flecha">
-                            →
+                          <span className="tarjeta-producto-destacado__flecha" aria-hidden="true">
+                            <i className="productos-destacados__flecha" />
                           </span>
 
                         </div>
