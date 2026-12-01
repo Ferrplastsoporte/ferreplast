@@ -14,6 +14,7 @@ export async function obtenerProductosConDocumentos() {
       `
       id_prod,
       nom_prod,
+      imagen_url,
       producto_documento (
         id_documento,
         est_documento

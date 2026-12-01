@@ -232,7 +232,7 @@ function DetalleProducto({ producto }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="product-detail__document"
-                title={`Abrir ${documento.nombre_documento}`}
+                title={`Abrir ${obtenerNombreTipoDocumento(documento.tipo_documento)}`}
               >
                 <span
                   className="product-detail__document-icon"
@@ -246,7 +246,6 @@ function DetalleProducto({ producto }) {
                     {obtenerNombreTipoDocumento(documento.tipo_documento)}
                   </strong>
 
-                  <small>{documento.nombre_documento || "Documento PDF"}</small>
                 </span>
 
                 <span

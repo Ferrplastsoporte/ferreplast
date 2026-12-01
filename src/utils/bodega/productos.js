@@ -52,6 +52,13 @@ export function limpiarTextoProducto(valor = "") {
     .replace(/\s{2,}/g, " ");
 }
 
+// Los textarea conservan espacios y párrafos durante la edición.
+export function limpiarTextoMultilineaProducto(valor = "") {
+  return String(valor)
+    .replace(/[<>[\]{}]/g, "")
+    .replace(/\r\n?/g, "\n");
+}
+
 export function limpiarEnteroProducto(valor = "") {
   return String(valor).replace(/\D/g, "");
 }

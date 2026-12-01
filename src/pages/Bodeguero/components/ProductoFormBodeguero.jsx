@@ -5,6 +5,7 @@ import {
   ESTADO_INICIAL_PRODUCTO,
   TIPOS_DOCUMENTO,
   limpiarTextoProducto,
+  limpiarTextoMultilineaProducto,
   limpiarEnteroProducto,
   obtenerNombreTipoDocumento,
   crearIdTemporalDocumento,
@@ -382,7 +383,7 @@ function ProductoFormBodeguero({
             onChange={(evento) =>
               actualizarCampo(
                 "descripcion",
-                limpiarTextoProducto(evento.target.value),
+                limpiarTextoMultilineaProducto(evento.target.value),
               )
             }
             minLength={10}
@@ -403,7 +404,7 @@ function ProductoFormBodeguero({
             onChange={(evento) =>
               actualizarCampo(
                 "detalle",
-                limpiarTextoProducto(evento.target.value),
+                limpiarTextoMultilineaProducto(evento.target.value),
               )
             }
             maxLength={1000}

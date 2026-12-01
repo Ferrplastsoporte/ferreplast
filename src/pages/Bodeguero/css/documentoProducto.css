@@ -90,7 +90,7 @@
 
 .documentos-layout {
   display: grid;
-  grid-template-columns: 350px minmax(0, 1fr);
+  grid-template-columns: 420px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
@@ -128,7 +128,10 @@
 }
 
 .documentos-producto-item {
-  display: block;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
   width: 100%;
 
   padding: 14px;
@@ -159,7 +162,45 @@
   box-shadow: 0 0 0 1px #4b5563;
 }
 
+.documentos-producto-miniatura {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 5px;
+  border: 1px solid #dbe3ec;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.documentos-producto-miniatura img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+}
+
+.documentos-producto-miniatura span {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.documentos-producto-miniatura--detalle {
+  width: 72px;
+  height: 72px;
+}
+
 .documentos-producto-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -182,6 +223,7 @@
 ========================================================= */
 
 .documentos-producto-estados {
+  grid-column: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -227,6 +269,7 @@
 
 .documentos-detalle-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: 20px;
@@ -236,6 +279,18 @@
 
 .documentos-detalle-header > div {
   min-width: 0;
+}
+
+.documentos-detalle-producto {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 260px;
+}
+
+.documentos-detalle-identidad {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .documentos-detalle-header h2 {
@@ -298,9 +353,7 @@
 
 .documentos-form-agregar {
   display: grid;
-  grid-template-columns:
-    minmax(190px, 0.7fr)
-    minmax(260px, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   gap: 16px;
 
@@ -631,7 +684,7 @@
 
 @media (max-width: 1150px) {
   .documentos-layout {
-    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-columns: 360px minmax(0, 1fr);
   }
 
   .documentos-filtros {
@@ -672,6 +725,15 @@
 
   .documentos-detalle-header {
     flex-direction: column;
+  }
+
+  .documentos-detalle-producto {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+
+  .documentos-producto-estados {
+    grid-column: 1 / -1;
   }
 
   .documentos-btn-agregar {

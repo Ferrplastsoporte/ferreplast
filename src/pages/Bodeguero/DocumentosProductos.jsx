@@ -17,6 +17,25 @@ import {
 import BodegueroHeader from "./components/BodegueroHeader";
 import BotonActualizarBodega from "./components/BotonActualizarBodega";
 import "./css/documentoProducto.css";
+import { supabase } from "../../lib/supabase";
+
+function MiniaturaProductoDocumento({ producto, detalle = false }) {
+  const [imagenFallida, setImagenFallida] = useState(null);
+  const ruta = producto.imagen_url;
+  const url = !ruta ? "" : /^https?:\/\//i.test(ruta)
+    ? ruta
+    : supabase.storage.from("imagenes_productos").getPublicUrl(ruta).data.publicUrl;
+
+  return (
+    <div className={`documentos-producto-miniatura${detalle ? " documentos-producto-miniatura--detalle" : ""}`} aria-hidden="true">
+      {url && imagenFallida !== url ? (
+        <img src={url} alt="" loading="lazy" onError={() => setImagenFallida(url)} />
+      ) : (
+        <span>Sin imagen</span>
+      )}
+    </div>
+  );
+}
 
 const DocumentosProductos = () => {
   const [productos, setProductos] = useState([]);
@@ -380,6 +399,7 @@ const DocumentosProductos = () => {
                     }`}
                     onClick={() => seleccionarProducto(producto)}
                   >
+                    <MiniaturaProductoDocumento producto={producto} />
                     <div className="documentos-producto-info">
                       <strong>{producto.nom_prod}</strong>
 
@@ -414,10 +434,12 @@ const DocumentosProductos = () => {
           ) : (
             <>
               <div className="documentos-detalle-header">
-                <div>
-                  <h2>{productoSeleccionado.nom_prod}</h2>
-
-                  <p>Documentos asociados al producto</p>
+                <div className="documentos-detalle-producto">
+                  <MiniaturaProductoDocumento producto={productoSeleccionado} detalle />
+                  <div className="documentos-detalle-identidad">
+                    <h2>{productoSeleccionado.nom_prod}</h2>
+                    <p>Documentos asociados al producto</p>
+                  </div>
                 </div>
 
                 <button
