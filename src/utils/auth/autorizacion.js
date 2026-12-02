@@ -31,3 +31,15 @@ export function estaAutorizadoPorRol(rol, rolesPermitidos = []) {
     (rolPermitido) => normalizarRolUsuario(rolPermitido) === rolNormalizado,
   );
 }
+
+// Solo se recuperan destinos conocidos y para una cuenta cliente.
+export function obtenerRutaTrasLogin(rol, desde) {
+  if (
+    (rol === ROLES_USUARIO.CLIENTE || rol === "0") &&
+    (desde === "/cotizacion" || desde === "/catalogo")
+  ) {
+    return desde;
+  }
+
+  return obtenerRutaInicialPorRol(rol);
+}

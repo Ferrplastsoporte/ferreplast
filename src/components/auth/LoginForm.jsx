@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useFormulario } from "../../hooks/useFormulario";
 import { useAutenticacion } from "../../hooks/useAutenticacion";
 import {
   isValidEmail,
   isValidPassword,
 } from "../../utils/auth/validacionAutenticacion";
-import { obtenerRutaInicialPorRol } from "../../utils/auth/autorizacion";
+import { obtenerRutaTrasLogin } from "../../utils/auth/autorizacion";
 import {
   LONGITUD_MAXIMA_CORREO,
   sanitizarCorreo,
@@ -76,6 +76,7 @@ const validateField = (name, value) => {
 
 const LoginForm = () => {
   const navigate = useNavigate();
+  const ubicacion = useLocation();
   const captcha = useCaptcha();
 
   const {
@@ -181,7 +182,7 @@ const LoginForm = () => {
       return;
     }
 
-    navigate(obtenerRutaInicialPorRol(perfilAutenticado.rol_user), {
+    navigate(obtenerRutaTrasLogin(perfilAutenticado.rol_user, ubicacion.state?.desde), {
       replace: true,
     });
   };

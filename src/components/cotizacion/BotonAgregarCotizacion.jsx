@@ -32,7 +32,7 @@ function BotonAgregarCotizacion({
     evento.stopPropagation();
 
     if (!sesionIniciada) {
-      navegar("/login");
+      navegar("/login", { state: { desde: "/catalogo" } });
       return;
     }
 
@@ -48,7 +48,7 @@ function BotonAgregarCotizacion({
   function agregarACotizacion() {
     if (!sesionIniciada) {
       cerrarSelector();
-      navegar("/login");
+      navegar("/login", { state: { desde: "/catalogo" } });
       return;
     }
 

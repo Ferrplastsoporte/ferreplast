@@ -2,17 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowUp, FaDollarSign, FaWhatsapp } from "react-icons/fa";
 
-import { useAutenticacion } from "../../hooks/useAutenticacion";
 import "./css/BotonesFlotantes.css";
 
 function BotonesFlotantes() {
   const [showTop, setShowTop] = useState(false);
-
-  const auth = useAutenticacion();
-
-  const user = auth?.user || auth?.session?.user || null;
-
-  const loading = auth?.loading || auth?.cargando || false;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,18 +42,16 @@ function BotonesFlotantes() {
         </button>
       )}
 
-      {!loading && user && (
-        <Link
-          to="/cotizacion"
-          className="cotizacion-button"
-          aria-label="Ir a solicitud de cotización"
-          title="Cotiza con nosotros"
-        >
-          <FaDollarSign aria-hidden="true" />
+      <Link
+        to="/cotizacion"
+        className="cotizacion-button"
+        aria-label="Ir a solicitud de cotización"
+        title="Cotiza con nosotros"
+      >
+        <FaDollarSign aria-hidden="true" />
 
-          <span>Cotiza con nosotros</span>
-        </Link>
-      )}
+        <span>Cotiza con nosotros</span>
+      </Link>
 
       <a
         href="https://wa.me/56955313959?text=Hola,%20me%20gustaría%20cotizar%20algunos%20productos."
