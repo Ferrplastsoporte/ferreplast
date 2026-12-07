@@ -11,6 +11,7 @@ import {
 import "./css/navbar.css";
 import BuscadorInteligente from "./BuscadorInteligente";
 import logo from "../../assets/logo.png";
+import { useDisponibilidadCompras } from "../../hooks/useDisponibilidadCompras";
 
 const OPCIONES_CUENTA = [
   { ruta: "/pedidos", texto: "Pedidos", Icono: FaBox },
@@ -19,6 +20,7 @@ const OPCIONES_CUENTA = [
 ];
 
 function Navbar() {
+  const { comprasDisponibles } = useDisponibilidadCompras();
   const navigate = useNavigate();
   const menuUsuarioRef = useRef(null);
   const menuCategoriasRef = useRef(null);
@@ -232,9 +234,11 @@ function Navbar() {
               </>
             )}
           </div>
-          <Link to="/carrito" className="navbar__accion" onClick={cerrarMenus}>
-            <FaShoppingCart aria-hidden="true" /><span>Carrito</span>
-          </Link>
+          {comprasDisponibles && (
+            <Link to="/carrito" className="navbar__accion" onClick={cerrarMenus}>
+              <FaShoppingCart aria-hidden="true" /><span>Carrito</span>
+            </Link>
+          )}
         </div>
         <button type="button" className="navbar__abrir-menu" onClick={abrirMenuLateral}
           aria-label="Abrir menú" aria-expanded={menuLateralAbierto} aria-controls="navbar-menu-lateral">
@@ -285,9 +289,11 @@ function Navbar() {
                 <FaUser aria-hidden="true" /><span>Iniciar sesión</span>
               </Link>
             )}
-            <Link to="/carrito" className="navbar__opcion" onClick={cerrarMenus}>
-              <FaShoppingCart aria-hidden="true" /><span>Carrito</span>
-            </Link>
+            {comprasDisponibles && (
+              <Link to="/carrito" className="navbar__opcion" onClick={cerrarMenus}>
+                <FaShoppingCart aria-hidden="true" /><span>Carrito</span>
+              </Link>
+            )}
           </div>
         </div>
       </dialog>

@@ -41,13 +41,18 @@ export async function obtenerMetodosPagoActivos() {
  */
 export async function actualizarEstadoMetodoPago(
   idMetodoPago,
-  activo
+  activo,
+  verificacion
 ) {
+  if (typeof verificacion !== "string" || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(verificacion)) {
+    throw new Error("Debes confirmar el cambio con un código de seguridad válido.");
+  }
   const { data, error } = await supabase.rpc(
     "cambiar_estado_metodo_pago",
     {
       p_id_metodo_pago: idMetodoPago,
       p_activo: activo,
+      p_verificacion: verificacion,
     }
   );
 

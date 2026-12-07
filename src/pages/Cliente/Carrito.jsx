@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useVistaCarrito from "../../hooks/useVistaCarrito";
+import { useDisponibilidadCompras } from "../../hooks/useDisponibilidadCompras";
+import { actualizarDisponibilidadCompras } from "../../services/disponibilidadComprasService";
 import useFacturacionCompra from "../../hooks/useFacturacionCompra";
 import { supabase } from "../../lib/supabase";
 import { LONGITUD_MAXIMA_CORREO } from "../../utils/comunes/correo";
@@ -47,8 +49,8 @@ function Carrito() {
 
   const [iniciandoPago, setIniciandoPago] = useState(false);
   const [errorPago, setErrorPago] = useState("");
-  const [metodosPago, setMetodosPago] = useState([]);
-  const [cargandoMetodosPago, setCargandoMetodosPago] = useState(true);
+  const { metodos: metodosPago, estado: estadoCompras } = useDisponibilidadCompras();
+  const cargandoMetodosPago = estadoCompras === "cargando";
   const [regiones, setRegiones] = useState([]);
   const [comunas, setComunas] = useState([]);
   const [idRegionDespacho, setIdRegionDespacho] = useState("");
@@ -107,28 +109,6 @@ function Carrito() {
     vaciarCarritoCompleto,
   } = useVistaCarrito();
 
-useEffect(() => {
-  cargarMetodosPago();
-}, []);
-
-async function cargarMetodosPago() {
-  setCargandoMetodosPago(true);
-
-  const { data, error } = await supabase
-    .from("metodo_pago")
-    .select("*")
-    .eq("activo", true)
-    .order("orden", { ascending: true });
-
-  if (error) {
-    console.error("Error cargando métodos de pago:", { codigo: error?.code, estado: error?.status });
-    setMetodosPago([]);
-  } else {
-    setMetodosPago(data ?? []);
-  }
-
-  setCargandoMetodosPago(false);
-}
 // recarga la pagina al volver atras
   useEffect(() => {
     function manejarPageShow(event) {
@@ -345,6 +325,13 @@ async function cargarMetodosPago() {
     setIniciandoPago(true);
     setMetodoEnProceso(metodoPago);
     try {
+      const disponibilidad = await actualizarDisponibilidadCompras();
+      if (disponibilidad.estado !== "disponible" ||
+          !disponibilidad.metodos.some((metodo) => metodo.codigo === metodoPago)) {
+        throw new Error(disponibilidad.estado === "error"
+          ? "No fue posible comprobar los métodos de pago. Inténtalo nuevamente."
+          : "Este método de pago ya no está disponible. Revisa las opciones de compra.");
+      }
       // ==================================================
       // OBTENER SESIÓN AUTENTICADA
       // ==================================================

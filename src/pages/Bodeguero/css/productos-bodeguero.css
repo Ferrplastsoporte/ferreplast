@@ -1263,3 +1263,38 @@
     padding: 7px 10px;
   }
 }
+
+/* Editor del detalle: área amplia y formato compartido con el catálogo. */
+.editor-detalle-producto { min-width: 0; }
+.editor-detalle-producto__barra {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 10px;
+}
+.editor-detalle-producto__barra button {
+  min-height: 38px; padding: 8px 13px;
+  border: 1px solid #bfd0e5; border-radius: 8px;
+  background: #f3f7fd; color: #164579;
+  font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+}
+.editor-detalle-producto__barra button:hover:not(:disabled) { background: #e5effd; }
+.editor-detalle-producto__barra button:focus-visible {
+  outline: 2px solid #0753bd; outline-offset: 2px;
+}
+.editor-detalle-producto__barra button:disabled { opacity: 0.5; cursor: not-allowed; }
+.producto-bodega-form__field .editor-detalle-producto textarea {
+  min-height: 300px; max-height: none; resize: vertical; line-height: 1.65;
+}
+.editor-detalle-producto__ayuda {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  margin-top: 8px;
+}
+.editor-detalle-producto__previa {
+  margin-top: 16px; padding: 20px; border: 1px solid #dce5f0;
+  border-radius: 10px; background: #f8fafc;
+}
+.editor-detalle-producto__previa h3 {
+  margin: 0 0 14px; color: #26364a; font-size: 0.95rem;
+}
+@media (max-width: 760px) {
+  .producto-bodega-form__field .editor-detalle-producto textarea { min-height: 260px; }
+}

@@ -10,26 +10,33 @@
 }
 .confirmacion-seguridad-admin__contenido {
   box-sizing: border-box;
-  width: min(100%, 380px);
+  width: min(100%, 400px);
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
-  padding: 22px;
+  padding: 24px;
   border-radius: 16px;
   background: #fff;
   color: #172033;
   box-shadow: 0 18px 50px rgb(15 23 42 / 18%);
 }
-.confirmacion-seguridad-admin__contenido h2 { margin: 0 0 9px; font-size: 1.12rem; line-height: 1.3; }
-.confirmacion-seguridad-admin__contenido p { margin: 0 0 17px; color: #64748b; font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
+.confirmacion-seguridad-admin__contenido h2 { margin: 0 0 12px; font-size: 1.12rem; line-height: 1.3; }
+.confirmacion-seguridad-admin__contenido p { margin: 0 0 16px; color: #64748b; font-size: .84rem; line-height: 1.45; overflow-wrap: anywhere; }
+.confirmacion-seguridad-admin__contenido .confirmacion-seguridad-admin__resumen { margin-bottom: 8px; color: #243950; font-weight: 600; }
+.confirmacion-seguridad-admin__contenido .confirmacion-seguridad-admin__estado { font-size: .8rem; }
 .confirmacion-seguridad-admin__contenido label { display: block; margin-bottom: 7px; font-size: .82rem; font-weight: 700; }
-.confirmacion-seguridad-admin__contenido input { box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #b8cbe3; border-radius: 9px; font: inherit; font-size: .95rem; }
+.confirmacion-seguridad-admin__contenido input { box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #b8cbe3; border-radius: 9px; font: inherit; font-size: 1.1rem; text-align: center; letter-spacing: .18em; }
+.confirmacion-seguridad-admin__contenido input::placeholder { font-size: .9rem; letter-spacing: normal; }
+.confirmacion-seguridad-admin__contenido .confirmacion-seguridad-admin__vigencia { margin: 8px 0 0; font-size: .76rem; font-variant-numeric: tabular-nums; }
 .confirmacion-seguridad-admin__acciones { display: flex; gap: 10px; margin-top: 18px; }
-.confirmacion-seguridad-admin__acciones button { flex: 1; min-height: 42px; padding: 9px 12px; border: 1px solid #bfd0e5; border-radius: 9px; background: #f8fafc; color: #254267; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.confirmacion-seguridad-admin__acciones button { flex: 1; min-width: 0; min-height: 42px; padding: 9px 12px; border: 1px solid #bfd0e5; border-radius: 9px; background: #f8fafc; color: #254267; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
 .confirmacion-seguridad-admin__acciones .confirmacion-seguridad-admin__confirmar { background: #0052a4; color: white; border-color: #0052a4; }
 .confirmacion-seguridad-admin__contenido button:disabled { opacity: .55; cursor: default; }
 .confirmacion-seguridad-admin__contenido :is(button, input):focus-visible { outline: 3px solid #76a8e5; outline-offset: 3px; }
-.confirmacion-seguridad-admin__contenido .confirmacion-seguridad-admin__error { margin: 10px 0 0; color: #b91c1c; font-size: .8rem; }
-.confirmacion-seguridad-admin__reenviar { display: block; margin: 14px auto 0; padding: 4px; border: 0; background: transparent; color: #0052a4; font: inherit; font-size: .78rem; cursor: pointer; }
+.confirmacion-seguridad-admin__contenido .confirmacion-seguridad-admin__error { margin: 0 0 12px; color: #b91c1c; font-size: .8rem; }
+.confirmacion-seguridad-admin__secundarias { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; border-top: 1px solid #e6ebf1; margin-top: 16px; padding-top: 8px; }
+.confirmacion-seguridad-admin__reenviar { min-height: 36px; padding: 2px 0; border: 0; background: transparent; color: #0052a4; font: inherit; font-size: .76rem; cursor: pointer; }
+.confirmacion-seguridad-admin__reenviar:hover:not(:disabled) { text-decoration: underline; }
 @media (max-width: 420px) {
-  .confirmacion-seguridad-admin__contenido { padding: 19px; }
+  .confirmacion-seguridad-admin__contenido { padding: 20px; }
+  .confirmacion-seguridad-admin__reenviar { min-height: 44px; }
 }

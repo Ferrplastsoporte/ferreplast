@@ -123,6 +123,7 @@ function TarjetaProducto({ producto }) {
           }
         />
         <BotonAgregarCotizacion
+          claseBoton="product-card__quote-button"
           sesionIniciada={Boolean(user)}
           producto={producto}
           stockDisponible={Number(producto.stock_prod) || 0}

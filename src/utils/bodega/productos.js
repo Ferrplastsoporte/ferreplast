@@ -1,3 +1,4 @@
+import { MAX_CARACTERES_DETALLE } from "../productos/formatoDetalle";
 export const TAMANO_MAXIMO_IMAGEN = 10 * 1024 * 1024;
 export const TAMANO_MAXIMO_PDF = 20 * 1024 * 1024;
 
@@ -196,8 +197,8 @@ export function validarFormularioProducto({
     return "La descripción no puede superar los 300 caracteres.";
   }
 
-  if (detalle.length > 1000) {
-    return "El detalle no puede superar los 1.000 caracteres.";
+  if (detalle.length > MAX_CARACTERES_DETALLE) {
+    return "El detalle no puede superar los 2.000 caracteres.";
   }
 
   if (!Number.isInteger(precioNormal) || precioNormal < 1) {

@@ -5,8 +5,10 @@ import {
 } from "react-icons/fa";
 import "./css/footer.css";
 import logo from "../../assets/logo.png";
+import { useDisponibilidadCompras } from "../../hooks/useDisponibilidadCompras";
 
 function Footer() {
+  const { comprasDisponibles } = useDisponibilidadCompras();
   return (
     <footer className="footer">
       <div className="footer__contenedor">
@@ -42,7 +44,7 @@ function Footer() {
           <ul className="footer__enlaces">
             <li><Link to="/">Inicio</Link></li>
             <li><Link to="/catalogo">Catálogo de productos</Link></li>
-            <li><Link to="/carrito">Mi carrito</Link></li>
+            {comprasDisponibles && <li><Link to="/carrito">Mi carrito</Link></li>}
             <li><Link to="/ayuda">Preguntas frecuentes</Link></li>
           </ul>
         </nav>

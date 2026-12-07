@@ -992,3 +992,21 @@
 @media (max-width: 700px) {
   .detalle-producto { padding-top: 24px; }
 }
+
+/* Aspecto del botón de cotización exclusivo de esta vista. */
+.product-detail .product-detail__quote-button {
+  border: 1px solid #c6daee;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.product-detail .product-detail__quote-button:hover:not(:disabled) {
+  border-color: #8cb4df;
+  background: #f3f8ff;
+  box-shadow: none;
+}
+
+.product-detail .product-detail__quote-button:disabled {
+  border-color: #dce3ec;
+  background: #f1f5f9;
+}

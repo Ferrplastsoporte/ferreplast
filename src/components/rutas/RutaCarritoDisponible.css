@@ -1,0 +1,66 @@
+.carrito-disponibilidad {
+  width: min(960px, 100%);
+  min-height: 45vh;
+  margin: 0 auto;
+  padding: clamp(36px, 7vw, 80px) 20px;
+  box-sizing: border-box;
+}
+
+.carrito-disponibilidad__panel {
+  padding: clamp(22px, 4vw, 40px);
+  background: #fff;
+  border: 1px solid #dbe3ec;
+  border-radius: 18px;
+  color: #183550;
+}
+
+.carrito-disponibilidad__panel h1 {
+  margin: 0 0 16px;
+  font-size: clamp(24px, 4vw, 34px);
+}
+
+.carrito-disponibilidad__panel p {
+  margin: 0;
+  line-height: 1.7;
+  color: #526579;
+}
+
+.carrito-disponibilidad__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.carrito-disponibilidad__acciones a,
+.carrito-disponibilidad__acciones button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  box-sizing: border-box;
+  border: 1px solid #0052a4;
+  border-radius: 10px;
+  background: #fff;
+  color: #0052a4;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.carrito-disponibilidad__acciones a:hover,
+.carrito-disponibilidad__acciones button:hover {
+  background: #edf5ff;
+}
+
+.carrito-disponibilidad__acciones a:focus-visible,
+.carrito-disponibilidad__acciones button:focus-visible {
+  outline: 3px solid #0052a4;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .carrito-disponibilidad__acciones > * { width: 100%; }
+}

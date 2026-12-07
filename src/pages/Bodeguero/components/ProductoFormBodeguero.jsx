@@ -1,3 +1,4 @@
+import EditorDetalleProducto from "./EditorDetalleProducto";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "../css/productos-bodeguero.css";
 
@@ -398,21 +399,11 @@ function ProductoFormBodeguero({
         <div className="producto-bodega-form__field producto-bodega-form__field--full">
           <label htmlFor="detalleProducto">Detalle adicional</label>
 
-          <textarea
-            id="detalleProducto"
-            value={formulario.detalle}
-            onChange={(evento) =>
-              actualizarCampo(
-                "detalle",
-                limpiarTextoMultilineaProducto(evento.target.value),
-              )
-            }
-            maxLength={1000}
-            placeholder="Características, recomendaciones de uso o información técnica adicional."
+          <EditorDetalleProducto
+            valor={formulario.detalle}
+            onChange={(valor) => actualizarCampo("detalle", limpiarTextoMultilineaProducto(valor))}
             disabled={guardando}
           />
-
-          <small>Campo opcional. Máximo 1.000 caracteres.</small>
         </div>
 
         <div className="producto-bodega-form__field">

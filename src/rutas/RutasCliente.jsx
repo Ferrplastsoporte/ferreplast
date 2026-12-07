@@ -9,6 +9,7 @@ import CargaSeccion from "../components/rutas/CargaSeccion";
 import { Route } from "react-router-dom";
 import RutaProtegida from "../components/rutas/RutaProtegida";
 import RutaSitioCliente from "../components/rutas/RutaSitioCliente";
+import RutaCarritoDisponible from "../components/rutas/RutaCarritoDisponible";
 import Home from "../pages/home/Home";
 import Catalogo from "../pages/Cliente/Catalogo";
 import Carrito from "./secciones/PaginaCarrito";
@@ -27,8 +28,10 @@ const rutasCliente = (
       <Route element={<ClienteLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/catalogo" element={<Catalogo />} />
-        <Route element={<CargaSeccion />}>
-          <Route path="/carrito" element={<Carrito />} />
+        <Route element={<RutaCarritoDisponible />}>
+          <Route element={<CargaSeccion />}>
+            <Route path="/carrito" element={<Carrito />} />
+          </Route>
         </Route>
         <Route path="/producto/:id" element={<DetalleProducto />} />
         <Route path="/ayuda" element={<Ayuda />} />

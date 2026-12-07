@@ -1,9 +1,21 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { useDisponibilidadCompras } from "../../hooks/useDisponibilidadCompras"
 import useCarrito from "../../hooks/useCarrito"
 import ModalCantidad from "../ui/ModalCantidad"
 import "./css/BotonAgregarCarrito.css"
 
-function BotonAgregarCarrito({
+function BotonAgregarCarrito(props) {
+  const { comprasDisponibles } = useDisponibilidadCompras()
+  const { mostrarCantidad, onMostrarCantidadChange } = props
+
+  useEffect(() => {
+    if (!comprasDisponibles && mostrarCantidad) onMostrarCantidadChange?.(false)
+  }, [comprasDisponibles, mostrarCantidad, onMostrarCantidadChange])
+
+  return comprasDisponibles ? <BotonAgregarCarritoHabilitado {...props} /> : null
+}
+
+function BotonAgregarCarritoHabilitado({
   producto,
   stockDisponible = 0,
   className = "",

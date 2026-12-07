@@ -1,14 +1,9 @@
 import { supabase } from "../../lib/supabase";
 import { useEffect, useState } from "react";
 import {
-  FiCreditCard,
-  FiFileText,
   FiImage,
   FiSave,
-  FiSettings,
   FiTrash2,
-  FiUploadCloud,
-  FiUsers,
 } from "react-icons/fi";
 import {
   actualizarConfiguracionCotizacionAdmin,
@@ -34,6 +29,7 @@ import {
   actualizarEstadoMetodoPago,
 } from "../../services/metodoPagoService";
 import AdminHeader from "./components/AdminHeader";
+import ConfirmacionSeguridadAdmin from "./components/ConfirmacionSeguridadAdmin";
 import "./css/Configuracion.css";
 
 const FORMULARIO_VACIO = crearFormularioPlantilla();
@@ -101,6 +97,7 @@ function SelectorRecursoPlantilla({
 }
 
 function Configuracion() {
+  const [seccionActiva, setSeccionActiva] = useState("cotizaciones");
   const [valoresGenerales, setValoresGenerales] = useState({
     diasValidez: "",
     tasaIva: "",
@@ -112,11 +109,13 @@ function Configuracion() {
   const [urlsRecursos, setUrlsRecursos] = useState(RECURSOS_VACIOS);
   const [cargando, setCargando] = useState(true);
   const [guardando, setGuardando] = useState("");
+  const [cambioConfiguracionPendiente, setCambioConfiguracionPendiente] = useState(null);
   const [procesandoRecurso, setProcesandoRecurso] = useState("");
   const [mensaje, setMensaje] = useState(null);
   const [metodosPago, setMetodosPago] = useState([]);
   const [cargandoMetodosPago, setCargandoMetodosPago] = useState(true);
   const [actualizandoMetodoPago, setActualizandoMetodoPago] = useState(null);
+  const [cambioMetodoPendiente, setCambioMetodoPendiente] = useState(null);
   const [tiposDespacho, setTiposDespacho] = useState([]);
   const [cargandoDespachos, setCargandoDespachos] = useState(true);
   const [guardandoDespacho, setGuardandoDespacho] = useState(null);
@@ -185,7 +184,7 @@ function Configuracion() {
     setMensaje(null);
   }
 
-  async function guardarValoresGenerales(evento) {
+  function guardarValoresGenerales(evento) {
     evento.preventDefault();
 
     const diasValidez = Number(valoresGenerales.diasValidez);
@@ -207,52 +206,47 @@ function Configuracion() {
       return;
     }
 
-    setGuardando("general");
     setMensaje(null);
-
-    try {
-      await actualizarConfiguracionCotizacionAdmin(diasValidez, tasaIva);
-      setMensaje({
-        tipo: "exito",
-        texto: "Valores generales actualizados.",
-      });
-    } catch (error) {
-      console.error("Error al actualizar los valores generales:", { codigo: error?.code, estado: error?.status });
-      setMensaje({
-        tipo: "error",
-        texto: error.message || "No fue posible guardar los valores.",
-      });
-    } finally {
-      setGuardando("");
-    }
+    setCambioConfiguracionPendiente({
+      operacion: "actualizar_configuracion_cotizacion",
+      datos: { dias_validez: diasValidez, tasa_iva: tasaIva },
+    });
   }
 
-  async function guardarPlantilla(evento) {
+  function guardarPlantilla(evento) {
     evento.preventDefault();
-
     const errorValidacion = validarPlantillaCotizacion(plantilla);
-    if (errorValidacion) {
-      setMensaje({ tipo: "error", texto: errorValidacion });
+    if (errorValidacion || !idPlantilla) {
+      setMensaje({ tipo: "error", texto: errorValidacion || "Actualiza la vista para cargar la plantilla activa." });
       return;
     }
-
-    const datos = prepararPlantillaParaGuardar(plantilla);
-    setGuardando("plantilla");
     setMensaje(null);
+    setCambioConfiguracionPendiente({
+      operacion: "actualizar_plantilla_cotizacion_admin",
+      datos: { id_plantilla: String(idPlantilla), plantilla: prepararPlantillaParaGuardar(plantilla) },
+    });
+  }
 
+  async function confirmarGuardadoConfiguracion(verificacion) {
+    if (!cambioConfiguracionPendiente || guardando) return false;
+    const { operacion, datos } = cambioConfiguracionPendiente;
+    const general = operacion === "actualizar_configuracion_cotizacion";
+    setGuardando(general ? "general" : "plantilla");
+    setMensaje(null);
     try {
-      await actualizarPlantillaCotizacionAdmin(datos);
-      setPlantilla(datos);
-      setMensaje({
-        tipo: "exito",
-        texto: "Datos de la plantilla actualizados.",
-      });
+      if (general) {
+        const resultado = await actualizarConfiguracionCotizacionAdmin(datos.dias_validez, datos.tasa_iva, verificacion);
+        setValoresGenerales({ diasValidez: String(resultado?.dias_validez ?? datos.dias_validez), tasaIva: String(resultado?.tasa_iva ?? datos.tasa_iva) });
+      } else {
+        await actualizarPlantillaCotizacionAdmin(datos.plantilla, datos.id_plantilla, verificacion);
+        setPlantilla(datos.plantilla);
+      }
+      setCambioConfiguracionPendiente(null);
+      setMensaje({ tipo: "exito", texto: general ? "Valores generales actualizados." : "Datos de la plantilla actualizados." });
+      return true;
     } catch (error) {
-      console.error("Error al actualizar la plantilla:", { codigo: error?.code, estado: error?.status });
-      setMensaje({
-        tipo: "error",
-        texto: error.message || "No fue posible guardar la plantilla.",
-      });
+      setMensaje({ tipo: "error", texto: error.message || "No fue posible guardar los cambios." });
+      throw error;
     } finally {
       setGuardando("");
     }
@@ -333,14 +327,25 @@ async function cargarMetodosPago() {
     }
   }
 
-  async function cambiarEstadoMetodoPago(id, activo) {
+  function cambiarEstadoMetodoPago(id, activo) {
+    if (cambioMetodoPendiente || actualizandoMetodoPago !== null) return;
+    const metodo = metodosPago.find((item) => item.id_metodo_pago === id);
+    if (!metodo || typeof activo !== "boolean") return;
+    setMensaje(null);
+    setCambioMetodoPendiente({ id, activo });
+  }
+
+  async function confirmarCambioMetodoPago(verificacion) {
+    if (!cambioMetodoPendiente || actualizandoMetodoPago !== null) return false;
+    const { id, activo } = cambioMetodoPendiente;
     setActualizandoMetodoPago(id);
     setMensaje(null);
 
     try {
       const metodoActualizado = await actualizarEstadoMetodoPago(
         id,
-        activo
+        activo,
+        verificacion
       );
 
       setMetodosPago((actuales) =>
@@ -357,6 +362,8 @@ async function cargarMetodosPago() {
           activo ? "activado" : "desactivado"
         } correctamente.`,
       });
+      setCambioMetodoPendiente(null);
+      return true;
     } catch (error) {
       console.error("Error al actualizar método de pago:", { codigo: error?.code, estado: error?.status });
 
@@ -364,6 +371,7 @@ async function cargarMetodosPago() {
         tipo: "error",
         texto: "No fue posible actualizar el método de pago.",
       });
+      throw error;
     } finally {
       setActualizandoMetodoPago(null);
     }
@@ -464,7 +472,7 @@ async function guardarCostoDespacho(id, costo, requiereCoordinacion) {
     <section className="admin-page configuracion-page">
       <AdminHeader
         titulo="Configuración"
-        descripcion="Administra los valores comerciales y el contenido de las cotizaciones."
+        descripcion="Administra las cotizaciones, los métodos de pago y los despachos."
       />
 
       {mensaje && (
@@ -480,12 +488,36 @@ async function guardarCostoDespacho(id, costo, requiereCoordinacion) {
         <div className="admin-loading">Cargando configuración…</div>
       ) : (
         <div className="configuracion-contenido">
+          <nav className="configuracion-navegacion" aria-label="Secciones de configuración">
+            {[
+              { id: "cotizaciones", titulo: "Cotizaciones" },
+              { id: "pagos", titulo: "Pagos" },
+              { id: "despachos", titulo: "Despachos" },
+            ].map(({ id, titulo }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={seccionActiva === id}
+                aria-controls={`configuracion-${id}`}
+                onClick={() => setSeccionActiva(id)}
+              >
+                {titulo}
+              </button>
+            ))}
+          </nav>
+
+          <section
+            id="configuracion-cotizaciones"
+            className="configuracion-seccion"
+            aria-label="Cotizaciones"
+            hidden={seccionActiva !== "cotizaciones"}
+          >
           <form
             className="configuracion-tarjeta"
             onSubmit={guardarValoresGenerales}
           >
             <header className="configuracion-tarjeta__cabecera">
-              <FiSettings aria-hidden="true" />
+
               <div>
                 <h2>Valores generales</h2>
                 <p>Se aplicarán a las nuevas cotizaciones.</p>
@@ -546,7 +578,7 @@ async function guardarCostoDespacho(id, costo, requiereCoordinacion) {
             onSubmit={guardarPlantilla}
           >
             <header className="configuracion-tarjeta__cabecera">
-              <FiFileText aria-hidden="true" />
+
               <div>
                 <h2>Plantilla de cotización</h2>
                 <p>Información que aparecerá en el documento comercial.</p>
@@ -666,9 +698,7 @@ async function guardarCostoDespacho(id, costo, requiereCoordinacion) {
             </fieldset>
 
             <fieldset className="configuracion-grupo">
-              <legend>
-                <FiUsers aria-hidden="true" /> Responsables
-              </legend>
+              <legend>Responsables</legend>
               <div className="configuracion-campos configuracion-campos--dos">
                 <label className="configuracion-campo">
                   <span>Elaborado por</span>
@@ -779,7 +809,6 @@ async function guardarCostoDespacho(id, costo, requiereCoordinacion) {
 
           <section className="configuracion-tarjeta">
             <header className="configuracion-tarjeta__cabecera">
-              <FiImage aria-hidden="true" />
               <div>
                 <h2>Logo y firmas</h2>
                 <p>Imágenes utilizadas en la cabecera y las autorizaciones.</p>
@@ -829,9 +858,15 @@ async function guardarCostoDespacho(id, costo, requiereCoordinacion) {
               Formatos permitidos: PNG, JPG o WebP. Máximo 2 MB por imagen.
             </p>
           </section>
-           <section className="configuracion-tarjeta">
+          </section>
+          <section
+            id="configuracion-pagos"
+            className="configuracion-tarjeta configuracion-seccion"
+            aria-label="Pagos"
+            hidden={seccionActiva !== "pagos"}
+          >
     <header className="configuracion-tarjeta__cabecera">
-      <FiCreditCard aria-hidden="true" />
+
 
       <div>
         <h2>Métodos de pago</h2>
@@ -901,9 +936,14 @@ async function guardarCostoDespacho(id, costo, requiereCoordinacion) {
                   </div>
                 )}
               </section>
-              <section className="configuracion-tarjeta">
+          <section
+            id="configuracion-despachos"
+            className="configuracion-tarjeta configuracion-seccion configuracion-despachos"
+            aria-label="Despachos"
+            hidden={seccionActiva !== "despachos"}
+          >
     <header className="configuracion-tarjeta__cabecera">
-      <FiSettings aria-hidden="true" />
+
       <div>
         <h2>Precios de envío</h2>
         <p>Administra el costo de cada tipo de despacho.</p>
@@ -1011,6 +1051,22 @@ async function guardarCostoDespacho(id, costo, requiereCoordinacion) {
           </div>
         )}
         
+      {cambioConfiguracionPendiente && (
+        <ConfirmacionSeguridadAdmin
+          operacion={cambioConfiguracionPendiente.operacion}
+          datos={cambioConfiguracionPendiente.datos}
+          alCancelar={() => setCambioConfiguracionPendiente(null)}
+          alConfirmar={confirmarGuardadoConfiguracion}
+        />
+      )}
+      {cambioMetodoPendiente && (
+        <ConfirmacionSeguridadAdmin
+          operacion="cambiar_estado_metodo_pago"
+          datos={{ id_metodo_pago: cambioMetodoPendiente.id, activo: cambioMetodoPendiente.activo }}
+          alCancelar={() => setCambioMetodoPendiente(null)}
+          alConfirmar={confirmarCambioMetodoPago}
+        />
+      )}
       </section>
       
   );

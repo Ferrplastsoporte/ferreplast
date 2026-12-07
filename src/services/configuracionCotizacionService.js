@@ -17,6 +17,12 @@ const RECURSOS_PLANTILLA = {
   },
 };
 
+function exigirVerificacion(verificacion) {
+  if (typeof verificacion !== "string" || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(verificacion)) {
+    throw new Error("Debes confirmar el guardado con un código de seguridad.");
+  }
+}
+
 async function ejecutarRpc(nombre, parametros) {
   const { data, error } = await supabase.rpc(nombre, parametros);
   if (error) throw error;
@@ -38,18 +44,24 @@ export async function cargarConfiguracionCotizacionAdmin() {
 export async function actualizarConfiguracionCotizacionAdmin(
   diasValidez,
   tasaIva,
+  verificacion,
 ) {
+  exigirVerificacion(verificacion);
   const resultado = await ejecutarRpc("actualizar_configuracion_cotizacion", {
     p_dias_validez: diasValidez,
     p_tasa_iva: tasaIva,
+    p_verificacion: verificacion,
   });
 
   return resultado?.[0] ?? null;
 }
 
-export function actualizarPlantillaCotizacionAdmin(datosPlantilla) {
+export function actualizarPlantillaCotizacionAdmin(datosPlantilla, idPlantilla, verificacion) {
+  exigirVerificacion(verificacion);
   return ejecutarRpc("actualizar_plantilla_cotizacion_admin", {
     p_datos: datosPlantilla,
+    p_id_plantilla: idPlantilla,
+    p_verificacion: verificacion,
   });
 }
 

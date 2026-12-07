@@ -22,16 +22,6 @@
   margin-bottom: 22px;
 }
 
-.configuracion-tarjeta__cabecera > svg {
-  flex: 0 0 auto;
-  width: 22px;
-  height: 22px;
-  padding: 9px;
-  border-radius: 10px;
-  background: #eaf2ff;
-  color: #0753bd;
-}
-
 .configuracion-tarjeta__cabecera h2 {
   margin: 0 0 4px;
   color: #172033;
@@ -52,17 +42,17 @@
 
 .configuracion-grupo {
   margin: 0;
-  padding: 22px 0;
+  min-width: 0;
+  padding: 0 0 24px;
   border: 0;
-  border-top: 1px solid #e5eaf0;
 }
 
 .configuracion-grupo legend {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 16px;
-  padding: 0;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid #e5eaf0;
   color: #26364a;
   font-size: 0.95rem;
   font-weight: 800;
@@ -493,6 +483,7 @@
 
 .configuracion-despachos .metodos-pago-admin {
   display: grid;
+  align-items: start;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   margin-top: 20px;
@@ -501,6 +492,7 @@
 /* Tarjeta de cada tipo de despacho */
 .configuracion-despachos .metodo-pago-admin {
   display: flex;
+  justify-content: flex-start;
   flex-direction: column;
   align-items: stretch;
   gap: 22px;
@@ -549,6 +541,7 @@
 /* Controles y botón */
 .configuracion-despachos .metodo-pago-admin__acciones {
   display: flex;
+  justify-content: flex-start;
   flex-direction: column;
   align-items: stretch;
   gap: 16px;
@@ -699,4 +692,102 @@
 
 @media (prefers-reduced-motion: reduce) {
   .configuracion-tarjeta select.configuracion-modalidad-cobro { transition: none; }
+}
+
+/* Navegación y paneles de Configuración. Los formularios permanecen montados. */
+.configuracion-page .configuracion-navegacion {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 5px;
+  border: 1px solid #dce5f0;
+  border-radius: 12px;
+  background: #edf2f8;
+}
+
+.configuracion-page .configuracion-navegacion button {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #52647c;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.configuracion-page .configuracion-navegacion button:hover {
+  background: #e2eaf5;
+  color: #0753bd;
+}
+
+.configuracion-page .configuracion-navegacion button[aria-pressed="true"] {
+  border-color: #d8e3f2;
+  background: #fff;
+  color: #0753bd;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 6%);
+}
+
+.configuracion-page .configuracion-navegacion button:focus-visible {
+  outline: 2px solid #0753bd;
+  outline-offset: -2px;
+}
+
+.configuracion-page .configuracion-seccion {
+  display: grid;
+  min-width: 0;
+  gap: 22px;
+}
+
+.configuracion-page .configuracion-seccion[hidden] {
+  display: none;
+}
+
+.configuracion-page .configuracion-seccion.configuracion-tarjeta {
+  display: block;
+}
+
+.configuracion-page .configuracion-seccion.configuracion-tarjeta[hidden] {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .configuracion-page .configuracion-navegacion button {
+    padding-inline: 16px;
+  }
+}
+
+/* Primera tarjeta a lo ancho; las siguientes se distribuyen debajo. */
+@media (min-width: 761px) {
+  .configuracion-despachos .metodos-pago-admin > .metodo-pago-admin:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1101px) {
+  .configuracion-despachos .metodos-pago-admin {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .configuracion-despachos .metodos-pago-admin > .metodo-pago-admin:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+  }
+
+  .configuracion-despachos .metodo-pago-admin:first-child > .metodo-pago-admin__acciones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .configuracion-despachos .metodo-pago-admin:first-child > .metodo-pago-admin__acciones > button {
+    min-height: 44px;
+    padding: 10px 13px;
+  }
 }

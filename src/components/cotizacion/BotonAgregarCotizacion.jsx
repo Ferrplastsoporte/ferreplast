@@ -8,6 +8,7 @@ import {
 
 function BotonAgregarCotizacion({
   producto,
+  claseBoton = "",
   sesionIniciada = false,
   stockDisponible = 0,
   onAgregar,
@@ -109,7 +110,7 @@ function BotonAgregarCotizacion({
     >
       <button
         type="button"
-        className="add-cotizacion__button"
+        className={`add-cotizacion__button ${claseBoton}`.trim()}
         onClick={abrirSelector}
       >
         Agregar a cotización

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { agregarProductoAlCarrito } from "../services/carritoService"
+import { actualizarDisponibilidadCompras } from "../services/disponibilidadComprasService"
 
 function useCarrito() {
   const [agregando, setAgregando] = useState(false)
@@ -52,6 +53,12 @@ function useCarrito() {
     }
 
     try {
+      const disponibilidad = await actualizarDisponibilidadCompras()
+      if (disponibilidad.estado !== "disponible") {
+        throw new Error(disponibilidad.estado === "error"
+          ? "No fue posible comprobar la disponibilidad de compras. Inténtalo nuevamente."
+          : "Las compras online no están disponibles. Puedes solicitar una cotización.")
+      }
       const resultado =
         await agregarProductoAlCarrito(
           producto,

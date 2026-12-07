@@ -1,3 +1,4 @@
+import DetalleFormateado from "./DetalleFormateado";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAutenticacion } from "../../hooks/useAutenticacion";
@@ -105,12 +106,6 @@ function DetalleProducto({ producto }) {
 
           <h1>{producto.nom_prod}</h1>
 
-          {marca?.nom_marca && (
-            <p className="product-detail__brand">
-              Marca: <strong>{marca.nom_marca}</strong>
-            </p>
-          )}
-
           {producto.desc_prod && (
             <p className="product-detail__description">{producto.desc_prod}</p>
           )}
@@ -210,6 +205,7 @@ function DetalleProducto({ producto }) {
           />
 
           <BotonAgregarCotizacion
+            claseBoton="product-detail__quote-button"
             sesionIniciada={Boolean(user)}
             mostrarCantidad={selectorActivo === "cotizacion"}
             onMostrarCantidadChange={(abierto) =>
@@ -263,7 +259,7 @@ function DetalleProducto({ producto }) {
         <section className="product-detail__full-description">
           <h2>Detalle del producto</h2>
 
-          <p>{producto.detalle_prod}</p>
+          <DetalleFormateado texto={producto.detalle_prod} />
         </section>
       )}
     </article>
